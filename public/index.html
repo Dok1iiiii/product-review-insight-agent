@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="商品评价舆情分析助手：批量解析评价文本与晒图，生成可回溯的舆情看板和六段式经营简报。"
+    />
+    <title>商品评价舆情分析助手</title>
+    <link rel="stylesheet" href="/styles.css?v=20261130-2" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="brand-copy">
+            <strong>评价洞察</strong>
+            <small>REVIEW INSIGHT</small>
+          </div>
+        </div>
+
+        <button class="workspace-switch" type="button" data-action="workspace">
+          <span class="workspace-avatar">知</span>
+          <span class="workspace-copy">
+            <strong>知野生活旗舰店</strong>
+            <small>全店评价分析空间</small>
+          </span>
+          <span class="chevron">⌄</span>
+        </button>
+
+        <nav class="main-nav" aria-label="主导航">
+          <p class="nav-caption">工作台</p>
+          <button class="nav-item active" type="button" data-view="dashboard">
+            <span class="nav-icon" data-nav-icon="dashboard"></span>
+            <span>概览看板</span>
+          </button>
+          <button class="nav-item" type="button" data-view="import">
+            <span class="nav-icon" data-nav-icon="upload"></span>
+            <span>数据导入</span>
+          </button>
+          <button class="nav-item" type="button" data-view="brief">
+            <span class="nav-icon" data-nav-icon="document"></span>
+            <span>舆情简报</span>
+          </button>
+          <button class="nav-item" type="button" data-view="history">
+            <span class="nav-icon" data-nav-icon="history"></span>
+            <span>历史任务</span>
+            <span class="nav-badge" id="history-count">0</span>
+          </button>
+          <p class="nav-caption nav-caption-spaced">配置</p>
+          <button class="nav-item" type="button" data-view="labels">
+            <span class="nav-icon" data-nav-icon="tags"></span>
+            <span>标签与阈值</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="engine-card">
+          <div class="engine-heading">
+            <span class="engine-dot"></span>
+            <span id="engine-name">本地规则引擎</span>
+          </div>
+          <p id="engine-description">演示模式 · 可配置多模态模型</p>
+        </div>
+        <div class="sidebar-footer">
+          <button class="role-switch" type="button" data-action="switch-role">
+            <span class="user-avatar">林</span>
+            <span>
+              <strong id="role-name">林知夏</strong>
+              <small id="role-label">管理员</small>
+            </span>
+            <span class="role-chevron">⌃⌄</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button mobile-menu" type="button" data-action="toggle-sidebar" aria-label="打开菜单">
+              <span data-static-icon="menu"></span>
+            </button>
+            <div>
+              <div class="breadcrumb" id="breadcrumb">工作台 / 概览看板</div>
+              <h1 id="page-title">经营舆情概览</h1>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button class="context-task" id="context-task" type="button" data-action="task-switcher">
+              <span class="context-dot"></span>
+              <span id="context-task-name">正在加载…</span>
+              <span data-static-icon="chevronDown"></span>
+            </button>
+            <button class="icon-button" type="button" data-action="reload" aria-label="刷新数据">
+              <span data-static-icon="refresh"></span>
+            </button>
+            <button class="icon-button notification-button" type="button" data-action="notifications" aria-label="通知">
+              <span data-static-icon="alertCircle"></span>
+              <i></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="top-progress" id="top-progress" hidden><i></i></div>
+        <main id="app" tabindex="-1">
+          <div class="loading-screen">
+            <div class="loading-mark"><span></span><span></span><span></span></div>
+            <p>正在加载评价洞察空间…</p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <div id="drawer-root"></div>
+    <div id="modal-root"></div>
+
+    <div class="analysis-overlay" id="analysis-overlay" hidden>
+      <div class="analysis-dialog">
+        <div class="analysis-orbit" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <div class="analysis-core">AI</div>
+        </div>
+        <h2 id="analysis-title">正在解析评价</h2>
+        <p id="analysis-description">情感判定 · 问题打标 · 关键词抽取 · 晒图识别</p>
+        <div class="analysis-progress"><i id="analysis-progress-bar"></i></div>
+        <div class="analysis-steps" id="analysis-steps">
+          <span class="done">数据校验</span>
+          <span class="active">文本分析</span>
+          <span>晒图核对</span>
+          <span>生成简报</span>
+        </div>
+        <small>分析过程中请勿关闭页面</small>
+      </div>
+    </div>
+
+    <script type="module" src="/js/app.js?v=20261130-2"></script>
+  </body>
+</html>
