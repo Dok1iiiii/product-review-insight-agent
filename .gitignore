@@ -3,3 +3,4 @@ data/*.tmp
 .env
 node_modules/
 *.log
+public/js/engine/

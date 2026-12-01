@@ -1,4 +1,5 @@
 const ROLE_KEY = "review-insight-role";
+let staticApiPromise = null;
 
 export function getRole() {
   return localStorage.getItem(ROLE_KEY) === "operator" ? "operator" : "admin";
@@ -14,6 +15,15 @@ async function request(path, options = {}) {
     "X-User-Role": getRole(),
     ...(options.headers || {})
   };
+  const staticMode =
+    location.hostname === "github.io" ||
+    location.hostname.endsWith(".github.io") ||
+    new URLSearchParams(location.search).has("static");
+  if (staticMode) {
+    staticApiPromise ||= import("./static-api.js");
+    const module = await staticApiPromise;
+    return module.staticRequest(path, { ...options, headers });
+  }
   const response = await fetch(path, { ...options, headers });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
